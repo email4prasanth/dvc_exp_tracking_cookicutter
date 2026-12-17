@@ -1,0 +1,28 @@
+stages:
+  data-collection:
+    cmd: py .\src\data\data_collection.py
+    deps:
+    - .\src\data\data_collection.py
+    outs:
+    - .\data\raw\
+
+  data-preprocessing:
+    cmd: py -m src.data.data_preprocessing
+    deps:
+    - .\data\raw\
+    - .\src\data\data_preprocessing.py
+    outs:
+    - .\data\processed\
+  model-building:
+    cmd: py -m src.models.model_building
+    deps:
+    - .\src\models\model_building.py
+    outs:
+    - .\model\model.pkl
+  model-evalution:
+    cmd: py -m src.models.model_evalution
+    deps:
+    - .\model\model.pkl
+    - .\src\models\model_building.py
+    metrics:
+    - reports/metrics.json

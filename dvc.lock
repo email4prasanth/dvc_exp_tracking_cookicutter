@@ -1,0 +1,61 @@
+schema: '2.0'
+stages:
+  data-collection:
+    cmd: py .\src\data\data_collection.py
+    deps:
+    - path: .\src\data\data_collection.py
+      hash: md5
+      md5: 130c868637db9601470e5aa9f7d4eb0a
+      size: 1598
+    outs:
+    - path: .\data\raw\
+      hash: md5
+      md5: c2ee925feb932706ebc65a8c4cd4f59a.dir
+      size: 540564
+      nfiles: 2
+  data-preprocessing:
+    cmd: py -m src.data.data_preprocessing
+    deps:
+    - path: .\data\raw\
+      hash: md5
+      md5: c2ee925feb932706ebc65a8c4cd4f59a.dir
+      size: 540564
+      nfiles: 2
+    - path: .\src\data\data_preprocessing.py
+      hash: md5
+      md5: 8969ff1d283fb70d75fcaed07c6fa763
+      size: 1282
+    outs:
+    - path: .\data\processed\
+      hash: md5
+      md5: ab807b4af8e4563988687e8b3adfdcb5.dir
+      size: 554746
+      nfiles: 2
+  model-building:
+    cmd: py -m src.models.model_building
+    deps:
+    - path: .\src\models\model_building.py
+      hash: md5
+      md5: cce91b97bc78c1f1a8bd927a299ee5b5
+      size: 1455
+    outs:
+    - path: .\model\model.pkl
+      hash: md5
+      md5: c075b7aaa721348b3c448d690a4986c9
+      size: 44283472
+  model-evalution:
+    cmd: py -m src.models.model_evalution
+    deps:
+    - path: .\model\model.pkl
+      hash: md5
+      md5: c075b7aaa721348b3c448d690a4986c9
+      size: 44283472
+    - path: .\src\models\model_building.py
+      hash: md5
+      md5: cce91b97bc78c1f1a8bd927a299ee5b5
+      size: 1455
+    outs:
+    - path: reports/metrics.json
+      hash: md5
+      md5: f7e56b1d3143c2abf5cc995d0e7b86b6
+      size: 158
