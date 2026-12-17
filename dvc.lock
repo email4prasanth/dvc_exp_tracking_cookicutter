@@ -5,12 +5,12 @@ stages:
     deps:
     - path: .\src\data\data_collection.py
       hash: md5
-      md5: 130c868637db9601470e5aa9f7d4eb0a
-      size: 1598
+      md5: 6cc9fbab4d3f4212cb8d5547161becf8
+      size: 1550
     outs:
     - path: .\data\raw\
       hash: md5
-      md5: c2ee925feb932706ebc65a8c4cd4f59a.dir
+      md5: 4228b20d7707c766b67fca1f9d6630ae.dir
       size: 540564
       nfiles: 2
   data-preprocessing:
@@ -18,31 +18,31 @@ stages:
     deps:
     - path: .\data\raw\
       hash: md5
-      md5: c2ee925feb932706ebc65a8c4cd4f59a.dir
+      md5: 4228b20d7707c766b67fca1f9d6630ae.dir
       size: 540564
       nfiles: 2
     - path: .\src\data\data_preprocessing.py
       hash: md5
-      md5: 8969ff1d283fb70d75fcaed07c6fa763
-      size: 1282
+      md5: f92bdba9e47f8a4f26e340373a49453f
+      size: 1252
     outs:
     - path: .\data\processed\
       hash: md5
-      md5: ab807b4af8e4563988687e8b3adfdcb5.dir
-      size: 554746
+      md5: 78c8cbf82ac56a82eeb96cd0b5d3def4.dir
+      size: 555418
       nfiles: 2
   model-building:
     cmd: py -m src.models.model_building
     deps:
     - path: .\src\models\model_building.py
       hash: md5
-      md5: cce91b97bc78c1f1a8bd927a299ee5b5
-      size: 1455
+      md5: e4c91e22f3d9e8f9d2e0fe202c8cf664
+      size: 1420
     outs:
     - path: .\model\model.pkl
       hash: md5
-      md5: c075b7aaa721348b3c448d690a4986c9
-      size: 44283472
+      md5: fbf21177db6609fe0145e948853ac76d
+      size: 82368353
   model-evalution:
     cmd: py -m src.models.model_evalution
     deps:
